@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaders Builder School - Admission Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function(){
+        emailjs.init("JsAFW5aNjYEdmtXKa"); // ✅ Your Public Key
+    })();
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #38a169 0%, #ed8936 100%); /* green + orange */
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center py-10">
+
+  <div class="w-full max-w-3xl bg-white rounded-2xl shadow-2xl p-8">
+    
+    <!-- Header -->
+    <div class="text-center mb-8">
+      
+      <h1 class="text-3xl font-bold text-green-700">Leaders Builder School</h1>
+      <p class="text-lg text-orange-600">Admission Registration Form</p>
+      <p class="text-gray-500 text-sm mt-2">📍 29, Hassan Close off Omoniyi Adenuga Street, Agunfoye, Igbogbo, Ikorodu</p>
+    </div>
+
+    <!-- Form -->
+    <form id="registrationForm" class="space-y-6">
+      
+      <!-- Full Name -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name of Child *</label>
+        <input type="text" id="fullName" name="fullName" required
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+      </div>
+
+      <!-- Age & DOB -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Age *</label>
+          <input type="number" id="age" name="age" required min="3" max="18"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Date of Birth *</label>
+          <input type="date" id="dob" name="dob" required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+        </div>
+      </div>
+
+      <!-- Class & Department -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Applying for Class *</label>
+          <select id="class" name="class" required
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+            <option value="">Select Class</option>
+            <option value="Nursery">Nursery</option>
+            <option value="KG 1">KG 1</option>
+            <option value="KG 2">KG 2</option>
+            <option value="Grade 1">Grade 1</option>
+            <option value="Grade 2">Grade 2</option>
+            <option value="Grade 3">Grade 3</option>
+            <option value="Grade 4">Grade 4</option>
+            <option value="Grade 5">Grade 5</option>
+            <option value="Grade 6">Grade 6</option>
+            <option value="Grade 7">Grade 7</option>
+            <option value="Grade 8">Grade 8</option>
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10">Grade 10</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Department</label>
+          <select id="department" name="department"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+            <option value="">Select Department</option>
+            <option value="Science">Science</option>
+            <option value="Arts">Arts</option>
+            <option value="Commerce">Commerce</option>
+            <option value="General">General Studies</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Hobbies -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Hobbies & Interests</label>
+        <textarea id="hobbies" name="hobbies" rows="3"
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500"
+          placeholder="Tell us about the child's hobbies, interests..."></textarea>
+      </div>
+
+      <!-- Parent Info -->
+      <div class="bg-gray-50 p-6 rounded-lg">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Parent/Guardian Contact</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Parent/Guardian Name *</label>
+            <input type="text" id="parentName" name="parentName" required
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address *</label>
+            <input type="email" id="parentEmail" name="parentEmail" required
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number *</label>
+            <input type="tel" id="parentPhone" name="parentPhone" required
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Relationship *</label>
+            <select id="relationship" name="relationship" required
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+              <option value="">Select Relationship</option>
+              <option value="Mother">Mother</option>
+              <option value="Father">Father</option>
+              <option value="Guardian">Guardian</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="text-center pt-6">
+        <button type="submit"
+          class="bg-gradient-to-r from-green-600 to-orange-600 hover:from-green-700 hover:to-orange-700 text-white font-bold py-4 px-8 rounded-lg shadow-lg transform transition-all duration-200 hover:scale-105">
+          🎓 Submit Registration Application
+        </button>
+      </div>
+    </form>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="hidden mt-6 bg-green-100 border border-green-400 text-green-700 px-6 py-4 rounded-lg">
+      ✅ Registration Submitted Successfully! You will receive a confirmation email shortly.
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("registrationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const form = e.target;
+
+      // Send email via EmailJS
+      emailjs.send("service_gf2ror7", "template_idtrpua", {
+        fullName: form.fullName.value,
+        age: form.age.value,
+        dob: form.dob.value,
+        class: form.class.value,
+        department: form.department.value,
+        hobbies: form.hobbies.value,
+        parentName: form.parentName.value,
+        parentEmail: form.parentEmail.value,
+        parentPhone: form.parentPhone.value,
+        relationship: form.relationship.value
+      }).then(() => {
+        form.classList.add("hidden");
+        document.getElementById("successMessage").classList.remove("hidden");
+      }, (error) => {
+        alert("❌ Failed to send. Check your EmailJS setup.");
+        console.error(error);
+      });
+    });
+  </script>
+
+</body>
+</html>
